@@ -51,7 +51,7 @@ html[data-lang="ja"] [data-i18n="en"] { display: none !important; }
 .btn-primary:hover { background-color: var(--accent-hover); color: var(--bg-page); transform: translateY(-1px); }
 .btn-disabled { display: inline-flex; align-items: center; justify-content: center; background-color: var(--accent); color: var(--bg-page); font-weight: 700; font-size: 1rem; padding: 14px 28px; border-radius: 10px; opacity: 0.9; cursor: default; }
 
-.hero { position: relative; min-height: 580px; display: flex; align-items: center; background-color: var(--bg-page); background-image: linear-gradient(90deg, rgba(20, 23, 26, 0.94) 0%, rgba(20, 23, 26, 0.82) 44%, rgba(20, 23, 26, 0.15) 75%, rgba(20, 23, 26, 0.05) 100%), url('hero_1920x1080.png'); background-size: cover; background-position: right center; border-bottom: 1px solid var(--border); padding: 80px 0; }
+.hero { position: relative; min-height: 580px; display: flex; align-items: center; background-color: var(--bg-page); background-image: linear-gradient(90deg, rgba(20, 23, 26, 0.94) 0%, rgba(20, 23, 26, 0.82) 44%, rgba(20, 23, 26, 0.15) 75%, rgba(20, 23, 26, 0.05) 100%), url('hero_1920x1080.jpg'); background-size: cover; background-position: right center; border-bottom: 1px solid var(--border); padding: 80px 0; }
 .hero-content { max-width: 520px; }
 .hero-eyebrow { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
 .hero-title { font-family: var(--font-heading); font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 700; line-height: 1.12; margin: 0 0 20px; color: var(--text-main); }
