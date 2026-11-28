@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Takt Time Count — Count every cycle. See every second.</title>
+  <meta name="description" content="A takt time counter for production lines and kaizen — on iPhone and Apple Watch.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="site-brand">Takt Time Count</a>
+      <div class="header-right">
+        <nav aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="index.html" class="active"><span data-i18n="en">Home</span><span data-i18n="ja">ホーム</span></a></li>
+            <li><a href="support.html"><span data-i18n="en">Support</span><span data-i18n="ja">サポート</span></a></li>
+            <li><a href="privacy-policy.html"><span data-i18n="en">Privacy Policy</span><span data-i18n="ja">プライバシーポリシー</span></a></li>
+          </ul>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="ja" aria-pressed="false">日本語</button>
+        </div>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Menu" aria-expanded="false">≡</button>
+      </div>
+    </div>
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation">
+      <a href="index.html" class="active"><span data-i18n="en">Home</span><span data-i18n="ja">ホーム</span></a>
+      <a href="support.html"><span data-i18n="en">Support</span><span data-i18n="ja">サポート</span></a>
+      <a href="privacy-policy.html"><span data-i18n="en">Privacy Policy</span><span data-i18n="ja">プライバシーポリシー</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <p class="hero-eyebrow">Takt Time Count</p>
+          <h1 class="hero-title">
+            <span data-i18n="en">Count every cycle.<br>See every second.</span>
+            <span data-i18n="ja">サイクルを数え、<br>秒を見える化。</span>
+          </h1>
+          <p class="hero-desc">
+            <span data-i18n="en">A takt time counter for production lines and kaizen — on iPhone and Apple Watch.</span>
+            <span data-i18n="ja">生産ラインと作業改善のためのタクトタイムカウンター。iPhoneとApple Watchで使えます。</span>
+          </p>
+          <!-- リリース後は下の span を <a href="https://apps.apple.com/..." class="btn-primary"> に変更してください -->
+          <span class="btn-disabled">
+            <span data-i18n="en">Coming soon on the App Store</span>
+            <span data-i18n="ja">App Storeで近日公開</span>
+          </span>
+        </div>
+        <img src="hero_1920x1080.png" alt="Takt Time Count on iPhone and Apple Watch" class="hero-mobile-img">
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="feature-list">
+          <div class="feature-row">
+            <div class="feature-media">
+              <img src="feature1_timing.png" alt="Tap once per cycle">
+            </div>
+            <div class="feature-text">
+              <div class="feature-num">FEATURE 01</div>
+              <h2 class="feature-title">
+                <span data-i18n="en">Tap once per cycle</span>
+                <span data-i18n="ja">1サイクルごとにワンタップ</span>
+              </h2>
+              <p class="feature-body">
+                <span data-i18n="en">Press + each time a unit is finished. The app records the time of every cycle and shows how it compares with your takt time — cyan when you are on pace, orange when you fall behind. Count from your iPhone or your Apple Watch; both stay in sync.</span>
+                <span data-i18n="ja">1個できるたびに＋を押すだけ。サイクルごとの時間を記録し、タクトタイム以内ならシアン、超えたらオレンジで表示します。iPhoneとApple Watchのどちらで押しても、すぐに同期します。</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-row reverse">
+            <div class="feature-media">
+              <img src="feature2_video.png" alt="Record the work, with the time on screen">
+              <p class="media-caption">
+                <span data-i18n="en">*Image is for illustration purposes.</span>
+                <span data-i18n="ja">※画面はイメージです。</span>
+              </p>
+            </div>
+            <div class="feature-text">
+              <div class="feature-num">FEATURE 02</div>
+              <h2 class="feature-title">
+                <span data-i18n="en">Record the work, with the time on screen</span>
+                <span data-i18n="ja">作業を撮影して、時間ごと残す</span>
+              </h2>
+              <p class="feature-body">
+                <span data-i18n="en">Video mode films the workstation and burns the elapsed time, count and recent cycles into the video. Watch it back later to find wasted motion and the cause of slow cycles.</span>
+                <span data-i18n="ja">動画モードでは、作業の様子を撮影しながら経過時間・回数・直近の記録を映像に書き込んで保存します。あとで見返して、ムダな動きや遅れた原因を探せます。</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-row">
+            <div class="feature-media">
+              <img src="feature3_analysis.png" alt="Cycle analysis with on-device AI">
+            </div>
+            <div class="feature-text">
+              <div class="feature-num">FEATURE 03</div>
+              <h2 class="feature-title">
+                <span data-i18n="en">Cycle analysis with on-device AI</span>
+                <span data-i18n="ja">端末内AIでサイクル分析</span>
+              </h2>
+              <p class="feature-body">
+                <span data-i18n="en">See every cycle in a chart, with average, spread, fastest, slowest and over-takt count. Tap "Analyze with AI" for a summary, points to watch and improvement tips — generated on your iPhone by Apple's on-device AI, free and offline. On iPhones without Apple Intelligence, Quick Analysis gives rule-based advice instead.</span>
+                <span data-i18n="ja">サイクル時間をグラフで表示し、平均・ばらつき・最速・最遅・タクト超過の回数をまとめます。「AIで分析」を押すと、要約・気になる点・改善のヒントを出します。分析はAppleの端末内AIで行うので、無料・通信なしです。Apple Intelligence非対応のiPhoneでは「かんたん分析」が同じ形で助言します。</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-row reverse">
+            <div class="feature-media">
+              <img src="feature4_share.png" alt="Share results in one tap">
+            </div>
+            <div class="feature-text">
+              <div class="feature-num">FEATURE 04</div>
+              <h2 class="feature-title">
+                <span data-i18n="en">Share results in one tap</span>
+                <span data-i18n="ja">結果をワンタップで共有</span>
+              </h2>
+              <p class="feature-body">
+                <span data-i18n="en">Send the analysis image, a CSV for Excel, or the last recorded video by Mail, AirDrop, Google Drive, LINE and more. Long-press the Share button to send the same thing as last time.</span>
+                <span data-i18n="ja">分析結果の画像、Excel用のCSV、最後に撮った動画を、メール・AirDrop・Google Drive・LINEなどで送れます。共有ボタンを長押しすると、前回と同じものをすぐに送れます。</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="feature-row">
+            <div class="feature-media">
+              <img src="feature5_alert.png" alt="Know the moment you fall behind">
+            </div>
+            <div class="feature-text">
+              <div class="feature-num">FEATURE 05</div>
+              <h2 class="feature-title">
+                <span data-i18n="en">Know the moment you fall behind</span>
+                <span data-i18n="ja">遅れた瞬間に気づける</span>
+              </h2>
+              <p class="feature-body">
+                <span data-i18n="en">When a cycle passes the takt time, the app alerts you with a sound, a vibration and a red glow around the screen — on Apple Watch too. The screen stays on while you are timing.</span>
+                <span data-i18n="ja">タクトタイムを超えた瞬間に、音・振動・画面のふちの赤い光で知らせます。Apple Watchでも振動と赤い光で知らせます。計測中は画面が消えません。</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt video-section">
+      <div class="container">
+        <h2 class="section-heading">
+          <span data-i18n="en">See it in action</span>
+          <span data-i18n="ja">使い方を動画で見る</span>
+        </h2>
+        <p class="section-lead">
+          <span data-i18n="en">Count cycles, get an alert when you pass takt time, and open the analysis.</span>
+          <span data-i18n="ja">サイクルを数え、タクト超過で知らせ、分析を開くまでの流れです。</span>
+        </p>
+        <div class="video-frame">
+          <video src="demo_540.mp4" autoplay muted loop playsinline controls></video>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="info-card">
+          <h2 class="section-heading">
+            <span data-i18n="en">Language</span>
+            <span data-i18n="ja">対応言語</span>
+          </h2>
+          <p>
+            <span data-i18n="en">The app is available in Japanese.</span>
+            <span data-i18n="ja">アプリの表示は日本語です。</span>
+          </p>
+          <p>
+            <span data-i18n="en">Requires iOS 17 or later. Apple Watch app requires watchOS 10 or later. "Analyze with AI" requires an iPhone that supports Apple Intelligence.</span>
+            <span data-i18n="ja">iOS 17以降。Apple Watch版はwatchOS 10以降。「AIで分析」はApple Intelligence対応のiPhoneで使えます。</span>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Takt Time Count</p>
+          <ul class="footer-list">
+            <li><a href="index.html"><span data-i18n="en">Home</span><span data-i18n="ja">ホーム</span></a></li>
+            <li><a href="support.html"><span data-i18n="en">Support</span><span data-i18n="ja">サポート</span></a></li>
+            <li><a href="privacy-policy.html"><span data-i18n="en">Privacy Policy</span><span data-i18n="ja">プライバシーポリシー</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">
+            <span data-i18n="en">App language</span>
+            <span data-i18n="ja">アプリの言語</span>
+          </p>
+          <ul class="footer-list">
+            <li><span data-i18n="en">Japanese</span><span data-i18n="ja">日本語</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">
+            <span data-i18n="en">More apps from Furaijin</span>
+            <span data-i18n="ja">風雷神のほかのアプリ</span>
+          </p>
+          <ul class="footer-list">
+            <!-- 必要に応じて Kanji Name の公開URLに書き換えてください -->
+            <li><a href="KANJI_NAME_URL_HERE" target="_blank" rel="noopener noreferrer">Kanji Name</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright">
+          <span data-i18n="en">© 2026 Furaijin</span>
+          <span data-i18n="ja">© 2026 風雷神 Furaijin</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
