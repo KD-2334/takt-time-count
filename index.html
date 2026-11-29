@@ -56,7 +56,8 @@
       <div class="container">
         <div class="hero-content">
           <p class="hero-eyebrow">Takt Time Count</p>
-          <h1 class="hero-title" data-i18n="hero_title">Film while you time. On-device AI shows where to improve.</h1>
+          <h1 class="hero-title" data-i18n="hero_title">Film while you time.
+On-device AI shows where to improve.</h1>
           <p class="hero-desc" data-i18n="hero_desc">A takt time and cycle time counter for production lines and kaizen on iPhone and Apple Watch. Tap + as each unit finishes, record video with live time overlays, and review cycle analysis offline.</p>
           <ul class="hero-badges">
             <li data-i18n="badge_onetime">One-time purchase (No IAP)</li>
@@ -192,5 +193,25 @@
   </footer>
 
   <script src="i18n.js"></script>
+  <script>
+    (function () {
+      var h1 = document.querySelector('.hero-title');
+      if (!h1) return;
+      function formatHeroTitle() {
+        var t = (h1.textContent || '').trim();
+        if (t.indexOf('\n') !== -1) return;
+        if (t.indexOf('。') !== -1) {
+          var i = t.indexOf('。');
+          if (i < t.length - 1) h1.textContent = t.slice(0, i + 1) + '\n' + t.slice(i + 1).trim();
+        } else if (t.indexOf('. ') !== -1) {
+          var j = t.indexOf('. ');
+          h1.textContent = t.slice(0, j + 1) + '\n' + t.slice(j + 2).trim();
+        }
+      }
+      formatHeroTitle();
+      var sel = document.getElementById('langSelect');
+      if (sel) sel.addEventListener('change', function () { setTimeout(formatHeroTitle, 0); });
+    })();
+  </script>
 </body>
 </html>
