@@ -131,7 +131,7 @@ a:hover { color: var(--accent-hover); }
 
 /* Footer */
 .site-footer { background-color: #0F1215; padding: 48px 0 40px; border-top: 1px solid var(--border); font-size: 0.92rem; }
-.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; margin-bottom: 36px; }
+.footer-grid { display: grid; grid-template-columns: 1fr 1.8fr 1fr; gap: 48px; margin-bottom: 36px; }
 .footer-title { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 12px; }
 .footer-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .footer-list a { color: var(--text-main); }
