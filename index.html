@@ -64,7 +64,7 @@ On-device AI shows where to improve.</h1>
             <li data-i18n="badge_noacct">No account required</li>
             <li data-i18n="badge_os">iOS 17+ / watchOS 10+</li>
           </ul>
-          <a class="btn-primary" data-cta aria-disabled="true">Coming soon on the App Store</a>
+          <a class="btn-primary" data-cta href="https://apps.apple.com/app/takt-time-count/id6841417664" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
         </div>
         <img src="hero_1920x1080.jpg" alt="Takt Time Count on iPhone and Apple Watch" class="hero-mobile-img">
       </div>
@@ -193,29 +193,5 @@ On-device AI shows where to improve.</h1>
   </footer>
 
   <script src="i18n.js"></script>
-  <script>
-    (function () {
-      var h1 = document.querySelector('.hero-title');
-      if (!h1) return;
-      h1.style.whiteSpace = 'pre-line';
-      function formatHeroTitle() {
-        var t = (h1.textContent || '').trim();
-        if (t.indexOf('\n') !== -1) return;
-        var next = null;
-        if (t.indexOf('。') !== -1) {
-          var i = t.indexOf('。');
-          if (i < t.length - 1) next = t.slice(0, i + 1) + '\n' + t.slice(i + 1).trim();
-        } else if (t.indexOf('. ') !== -1) {
-          var j = t.indexOf('. ');
-          next = t.slice(0, j + 1) + '\n' + t.slice(j + 2).trim();
-        }
-        if (next && next !== t) h1.textContent = next;
-      }
-      var obs = new MutationObserver(formatHeroTitle);
-      obs.observe(h1, { childList: true, characterData: true, subtree: true });
-      document.addEventListener('DOMContentLoaded', formatHeroTitle);
-      formatHeroTitle();
-    })();
-  </script>
 </body>
 </html>
