@@ -64,9 +64,17 @@ On-device AI shows where to improve.</h1>
             <li data-i18n="badge_noacct">No account required</li>
             <li data-i18n="badge_os">iOS 17+ / watchOS 10+</li>
           </ul>
-          <a class="appstore-badge-link" href="https://apps.apple.com/app/takt-time-count/id6841417664" target="_blank" rel="noopener noreferrer">
-            <img id="appStoreBadgeImg" src="appstore-badge-en.svg" alt="Download on the App Store" class="appstore-badge-img">
-          </a>
+          <div class="hero-cta-row">
+            <a class="appstore-badge-link" href="https://apps.apple.com/app/takt-time-count/id6841417664" target="_blank" rel="noopener noreferrer">
+              <img src="appstore-badge-en.svg" alt="Download on the App Store" class="appstore-badge-img" data-appstore-badge>
+            </a>
+            <div class="hero-qr">
+              <div class="qr-card qr-card-sm">
+                <img src="qr-code.png" alt="QR code for Takt Time Count on the App Store" width="68" height="68">
+              </div>
+              <span class="qr-label" data-extra-i18n="qr_label">Scan on iPhone</span>
+            </div>
+          </div>
         </div>
         <img src="hero_1920x1080.jpg" alt="Takt Time Count on iPhone and Apple Watch" class="hero-mobile-img">
       </div>
@@ -162,6 +170,26 @@ On-device AI shows where to improve.</h1>
         </div>
       </div>
     </section>
+
+    <section class="section section-alt download-section">
+      <div class="container">
+        <div class="download-box">
+          <div class="download-text">
+            <h2 class="section-heading" data-extra-i18n="bottom_title">Start timing on the shop floor.</h2>
+            <p class="section-lead" data-extra-i18n="bottom_desc">Measure cycle time, record video overlays, and analyze on-device with iPhone and Apple Watch.</p>
+            <a class="appstore-badge-link" href="https://apps.apple.com/app/takt-time-count/id6841417664" target="_blank" rel="noopener noreferrer">
+              <img src="appstore-badge-en.svg" alt="Download on the App Store" class="appstore-badge-img appstore-badge-lg" data-appstore-badge>
+            </a>
+          </div>
+          <div class="bottom-qr">
+            <div class="qr-card qr-card-lg">
+              <img src="qr-code.png" alt="QR code for Takt Time Count on the App Store" width="136" height="136" loading="lazy">
+            </div>
+            <p class="qr-label" data-extra-i18n="qr_label">Scan on iPhone</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -197,16 +225,75 @@ On-device AI shows where to improve.</h1>
   <script src="i18n.js"></script>
   <script>
     (function () {
-      var img = document.getElementById('appStoreBadgeImg');
-      if (!img) return;
-      function syncBadge() {
-        var isJa = (document.documentElement.lang || '').toLowerCase().indexOf('ja') === 0;
-        img.src = isJa ? 'appstore-badge-ja.svg' : 'appstore-badge-en.svg';
-        img.alt = isJa ? 'App Storeからダウンロード' : 'Download on the App Store';
+      var EXTRA = {
+        en: {
+          qr_label: "Scan on iPhone",
+          bottom_title: "Start timing on the shop floor.",
+          bottom_desc: "Measure cycle time, record video overlays, and analyze on-device with iPhone and Apple Watch."
+        },
+        ja: {
+          qr_label: "iPhoneで読み取る",
+          bottom_title: "現場の計測を、もっとシンプルに。",
+          bottom_desc: "iPhoneとApple Watchで、サイクルタイム計測とカイゼンを今すぐ始めましょう。"
+        },
+        es: {
+          qr_label: "Escanear con iPhone",
+          bottom_title: "Empieza a medir en planta hoy.",
+          bottom_desc: "Registra tiempos de ciclo, graba video con tiempo y analiza en tu iPhone y Apple Watch."
+        },
+        "zh-Hans": {
+          qr_label: "用 iPhone 扫码下载",
+          bottom_title: "让现场节拍测量更简单。",
+          bottom_desc: "立即在 iPhone 和 Apple Watch 上开始周期时间测量与现场改善。"
+        },
+        "pt-BR": {
+          qr_label: "Escaneie no iPhone",
+          bottom_title: "Comece a cronometrar na linha hoje.",
+          bottom_desc: "Meça tempos de ciclo, grave vídeos com tempo na tela e analise no iPhone e Apple Watch."
+        },
+        vi: {
+          qr_label: "Quét bằng iPhone",
+          bottom_title: "Bắt đầu đo ngay tại xưởng.",
+          bottom_desc: "Đo cycle time, quay video kèm thời gian và phân tích ngoại tuyến trên iPhone và Apple Watch."
+        },
+        th: {
+          qr_label: "สแกนด้วย iPhone",
+          bottom_title: "เริ่มจับเวลาหน้างานได้ทันที",
+          bottom_desc: "วัด Cycle Time ถ่ายวิดีโอพร้อมเวลา และวิเคราะห์บนเครื่องด้วย iPhone และ Apple Watch"
+        },
+        id: {
+          qr_label: "Pindai dengan iPhone",
+          bottom_title: "Mulai ukur di lini produksi sekarang.",
+          bottom_desc: "Catat cycle time, rekam video dengan waktu, dan analisis langsung di iPhone serta Apple Watch."
+        },
+        ko: {
+          qr_label: "iPhone으로 스캔",
+          bottom_title: "현장 측정을 더 간편하게.",
+          bottom_desc: "iPhone과 Apple Watch로 지금 바로 사이클 타임 측정과 카이젠을 시작하세요."
+        }
+      };
+
+      function syncExtras() {
+        var lang = document.documentElement.lang || "en";
+        var dict = EXTRA[lang] || EXTRA.en;
+        var isJa = lang.toLowerCase().indexOf("ja") === 0;
+
+        var badges = document.querySelectorAll("[data-appstore-badge]");
+        for (var i = 0; i < badges.length; i++) {
+          badges[i].src = isJa ? "appstore-badge-ja.svg" : "appstore-badge-en.svg";
+          badges[i].alt = isJa ? "App Storeからダウンロード" : "Download on the App Store";
+        }
+
+        var nodes = document.querySelectorAll("[data-extra-i18n]");
+        for (var j = 0; j < nodes.length; j++) {
+          var key = nodes[j].getAttribute("data-extra-i18n");
+          if (dict[key]) nodes[j].textContent = dict[key];
+        }
       }
-      new MutationObserver(syncBadge).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-      document.addEventListener('DOMContentLoaded', syncBadge);
-      syncBadge();
+
+      new MutationObserver(syncExtras).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      document.addEventListener("DOMContentLoaded", syncExtras);
+      syncExtras();
     })();
   </script>
 </body>

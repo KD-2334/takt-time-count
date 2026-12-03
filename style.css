@@ -66,9 +66,26 @@ a:hover { color: var(--accent-hover); }
 .btn-primary[aria-disabled="true"] { opacity: 0.92; cursor: default; }
 .btn-primary[aria-disabled="true"]:hover { transform: none; background-color: var(--accent); }
 
-.appstore-badge-link { display: inline-block; margin-top: 4px; transition: opacity 0.2s ease, transform 0.15s ease; }
+.appstore-badge-link { display: inline-block; transition: opacity 0.2s ease, transform 0.15s ease; }
 .appstore-badge-link:hover { opacity: 0.88; transform: translateY(-1px); }
 .appstore-badge-img { height: 54px; width: auto; display: block; }
+.appstore-badge-lg { height: 56px; }
+
+/* QR Code & CTA Layouts */
+.hero-cta-row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.hero-qr { display: inline-flex; align-items: center; gap: 12px; padding: 6px 14px 6px 6px; background-color: rgba(31, 36, 40, 0.9); border: 1px solid var(--border); border-radius: 14px; }
+.qr-card { background-color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.qr-card-sm { padding: 5px; border-radius: 10px; }
+.qr-card-sm img { width: 64px; height: 64px; }
+.qr-card-lg { padding: 10px; border-radius: 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); }
+.qr-card-lg img { width: 136px; height: 136px; }
+.qr-label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); line-height: 1.35; margin: 0; }
+
+/* Bottom Download Section */
+.download-box { display: flex; align-items: center; justify-content: space-between; gap: 40px; max-width: 880px; margin: 0 auto; }
+.download-text { max-width: 560px; }
+.download-text .section-lead { margin-bottom: 24px; }
+.bottom-qr { display: flex; flex-direction: column; align-items: center; gap: 10px; flex-shrink: 0; }
 
 /* Hero */
 .hero { position: relative; min-height: 580px; display: flex; align-items: center; background-color: var(--bg-page); background-image: linear-gradient(90deg, rgba(20, 23, 26, 0.95) 0%, rgba(20, 23, 26, 0.85) 45%, rgba(20, 23, 26, 0.18) 76%, rgba(20, 23, 26, 0.05) 100%), url('hero_1920x1080.jpg'); background-size: cover; background-position: right center; border-bottom: 1px solid var(--border); padding: 80px 0; }
@@ -155,7 +172,10 @@ a:hover { color: var(--accent-hover); }
   .hero { background-image: none; min-height: auto; padding: 44px 0 56px; }
   .hero-content { max-width: 100%; }
   .hero-mobile-img { display: block; }
-  .appstore-badge-img { height: 50px; }
+  .appstore-badge-img, .appstore-badge-lg { height: 50px; }
+  .hero-qr, .bottom-qr { display: none; }
+  .download-box { flex-direction: column; text-align: center; }
+  .download-text .section-lead { margin-left: auto; margin-right: auto; }
   .section { padding: 56px 0; }
   .feature-list { gap: 56px; }
   .feature-row { grid-template-columns: 1fr; gap: 28px; }
