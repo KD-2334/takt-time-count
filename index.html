@@ -64,8 +64,8 @@ On-device AI shows where to improve.</h1>
             <li data-i18n="badge_noacct">No account required</li>
             <li data-i18n="badge_os">iOS 17+ / watchOS 10+</li>
           </ul>
-          <a class="appstore-badge-link" data-cta href="https://apps.apple.com/app/takt-time-count/id6841417664" target="_blank" rel="noopener noreferrer">
-            <img src="appstore-badge-en.svg" alt="Download on the App Store" class="appstore-badge-img" data-cta-img>
+          <a class="appstore-badge-link" href="https://apps.apple.com/app/takt-time-count/id6841417664" target="_blank" rel="noopener noreferrer">
+            <img id="appStoreBadgeImg" src="appstore-badge-en.svg" alt="Download on the App Store" class="appstore-badge-img">
           </a>
         </div>
         <img src="hero_1920x1080.jpg" alt="Takt Time Count on iPhone and Apple Watch" class="hero-mobile-img">
@@ -195,5 +195,19 @@ On-device AI shows where to improve.</h1>
   </footer>
 
   <script src="i18n.js"></script>
+  <script>
+    (function () {
+      var img = document.getElementById('appStoreBadgeImg');
+      if (!img) return;
+      function syncBadge() {
+        var isJa = (document.documentElement.lang || '').toLowerCase().indexOf('ja') === 0;
+        img.src = isJa ? 'appstore-badge-ja.svg' : 'appstore-badge-en.svg';
+        img.alt = isJa ? 'App Storeからダウンロード' : 'Download on the App Store';
+      }
+      new MutationObserver(syncBadge).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      document.addEventListener('DOMContentLoaded', syncBadge);
+      syncBadge();
+    })();
+  </script>
 </body>
 </html>
