@@ -66,6 +66,12 @@ a:hover { color: var(--accent-hover); }
 .btn-primary[aria-disabled="true"] { opacity: 0.92; cursor: default; }
 .btn-primary[aria-disabled="true"]:hover { transform: none; background-color: var(--accent); }
 
+.app-icon-link { display: inline-block; flex-shrink: 0; transition: transform 0.15s ease, opacity 0.2s ease; }
+.app-icon-link:hover { transform: translateY(-1px); opacity: 0.94; }
+.app-icon-img { border-radius: 22.5%; border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 18px rgba(51, 204, 255, 0.16); display: block; }
+.app-icon-hero { width: 56px; height: 56px; }
+.app-icon-bottom { width: 72px; height: 72px; }
+
 .appstore-badge-link { display: inline-block; flex-shrink: 0; transition: opacity 0.2s ease, transform 0.15s ease; }
 .appstore-badge-link:hover { opacity: 0.88; transform: translateY(-1px); }
 .appstore-badge-img { height: 54px; width: auto; display: block; }
@@ -73,6 +79,7 @@ a:hover { color: var(--accent-hover); }
 
 /* QR Code & Precision Inline CTA */
 .hero-cta-row { display: inline-flex; align-items: center; gap: 20px; flex-wrap: nowrap; }
+.hero-store-group { display: inline-flex; align-items: center; gap: 14px; flex-shrink: 0; }
 .cta-divider { width: 1px; height: 44px; background-color: rgba(230, 232, 234, 0.22); flex-shrink: 0; }
 .hero-qr { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
 .qr-card { background-color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -84,14 +91,16 @@ a:hover { color: var(--accent-hover); }
 .hero-qr-label { max-width: 110px; font-size: 0.78rem; letter-spacing: 0.01em; }
 
 /* Bottom Download Section */
-.download-box { display: flex; align-items: center; justify-content: space-between; gap: 40px; max-width: 880px; margin: 0 auto; }
-.download-text { max-width: 560px; }
-.download-text .section-lead { margin-bottom: 24px; }
+.download-box { display: flex; align-items: center; justify-content: space-between; gap: 40px; max-width: 900px; margin: 0 auto; }
+.download-text { max-width: 600px; }
+.download-head { display: flex; align-items: center; gap: 20px; margin-bottom: 24px; }
+.download-head .section-heading { margin-bottom: 8px; }
+.download-head .section-lead { margin-bottom: 0; }
 .bottom-qr { display: flex; flex-direction: column; align-items: center; gap: 10px; flex-shrink: 0; }
 
 /* Hero */
 .hero { position: relative; min-height: 580px; display: flex; align-items: center; background-color: var(--bg-page); background-image: linear-gradient(90deg, rgba(20, 23, 26, 0.95) 0%, rgba(20, 23, 26, 0.85) 45%, rgba(20, 23, 26, 0.18) 76%, rgba(20, 23, 26, 0.05) 100%), url('hero_1920x1080.jpg'); background-size: cover; background-position: right center; border-bottom: 1px solid var(--border); padding: 80px 0; }
-.hero-content { max-width: 540px; }
+.hero-content { max-width: 580px; }
 .hero-eyebrow { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
 .hero-title { font-family: var(--font-body); font-size: clamp(1.85rem, 4vw, 2.95rem); font-weight: 800; line-height: 1.28; margin: 0 0 18px; color: #FFFFFF; white-space: pre-line; text-wrap: pretty; }
 .hero-desc { font-size: 1.05rem; color: var(--text-main); opacity: 0.92; margin: 0 0 24px; }
@@ -174,10 +183,12 @@ a:hover { color: var(--accent-hover); }
   .hero { background-image: none; min-height: auto; padding: 44px 0 56px; }
   .hero-content { max-width: 100%; }
   .hero-mobile-img { display: block; }
+  .app-icon-hero { width: 50px; height: 50px; }
   .appstore-badge-img, .appstore-badge-lg { height: 50px; }
   .cta-divider, .hero-qr, .bottom-qr { display: none; }
   .download-box { flex-direction: column; text-align: center; }
-  .download-text .section-lead { margin-left: auto; margin-right: auto; }
+  .download-head { flex-direction: column; text-align: center; gap: 14px; }
+  .download-head .section-lead { margin-left: auto; margin-right: auto; }
   .section { padding: 56px 0; }
   .feature-list { gap: 56px; }
   .feature-row { grid-template-columns: 1fr; gap: 28px; }
