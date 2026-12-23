@@ -198,3 +198,6 @@ a:hover { color: var(--accent-hover); }
   .faq-badge { display: none; }
   .footer-grid { grid-template-columns: 1fr; gap: 24px; }
 }
+
+/* アプリ名を言語に合わせて切り替える */
+html:lang(ja) .n-en, html:not(:lang(ja)) .n-ja { display: none; }
